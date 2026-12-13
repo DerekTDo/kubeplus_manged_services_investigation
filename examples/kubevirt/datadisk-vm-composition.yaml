@@ -9,5 +9,5 @@ spec:
       group: platformapi.kubeplus
       version: v1alpha1
       plural: datadiskvmservices
-    chartURL: <URL or uploaded-chart reference, same method as for postgres-vm>
+    chartURL: https://github.com/DerekTDo/kubeplus_manged_services_investigation/blob/chart-hosting/examples/kubevirt/datadisk-vm-0.1.0.tgz?raw=true
     chartName: datadisk-vm

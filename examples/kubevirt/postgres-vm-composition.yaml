@@ -9,5 +9,34 @@ spec:
       group: platformapi.kubeplus
       version: v1alpha1
       plural: postgresvmservices
-    chartURL: http://192.168.49.1:8000/postgres-vm-0.1.0.tgz?raw=true
+    chartURL: https://github.com/DerekTDo/kubeplus_manged_services_investigation/blob/chart-hosting/examples/kubevirt/postgres-vm-0.1.0.tgz?raw=true
     chartName: postgres-vm
+  respolicy:
+    apiVersion: workflows.kubeplus/v1alpha1
+    kind: ResourcePolicy
+    metadata:
+      name: postgres-vm-policy
+    spec:
+      resource:
+        kind: PostgresVMService
+        group: platformapi.kubeplus
+        version: v1alpha1
+      policy:
+        podconfig:
+          limits:
+            cpu: 2000m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 1Gi
+  resmonitor:
+    apiVersion: workflows.kubeplus/v1alpha1
+    kind: ResourceMonitor
+    metadata:
+      name: postgres-vm-monitor
+    spec:
+      resource:
+        kind: PostgresVMService
+        group: platformapi.kubeplus
+        version: v1alpha1
+      monitorRelationships: all
